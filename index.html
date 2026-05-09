@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subnet Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <main class="container">
+    <header class="header">
+      <div class="header-tag">DCN Mini Project</div>
+      <h1 class="title">Subnet <span class="accent">Calculator</span></h1>
+      <p class="subtitle">Enter an IP address with CIDR notation to compute all subnet details</p>
+    </header>
+
+    <!-- Input Section -->
+    <section class="card input-card">
+      <div class="input-group">
+        <label class="label">IP Address</label>
+        <div class="input-row">
+          <input type="text" id="ip-input" class="input mono" value="192.168.1.0" placeholder="e.g. 192.168.1.0" maxlength="15" />
+          <span class="slash">/</span>
+          <input type="number" id="prefix-input" class="input mono prefix-input" value="24" min="1" max="30" placeholder="24" />
+          <button id="calc-btn" class="btn">Calculate</button>
+        </div>
+        <div id="error-msg" class="error hidden"></div>
+      </div>
+
+      <div class="presets">
+        <span class="presets-label">Quick presets:</span>
+        <button class="preset-btn" data-ip="192.168.1.0" data-prefix="24">192.168.1.0/24</button>
+        <button class="preset-btn" data-ip="10.0.0.0" data-prefix="8">10.0.0.0/8</button>
+        <button class="preset-btn" data-ip="172.16.0.0" data-prefix="16">172.16.0.0/16</button>
+        <button class="preset-btn" data-ip="192.168.10.0" data-prefix="26">192.168.10.0/26</button>
+        <button class="preset-btn" data-ip="10.10.5.0" data-prefix="30">10.10.5.0/30</button>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results hidden">
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Network Address</div>
+          <div class="stat-value mono" id="stat-network">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Subnet Mask</div>
+          <div class="stat-value mono" id="stat-mask">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Broadcast Address</div>
+          <div class="stat-value mono" id="stat-broadcast">—</div>
+        </div>
+        <div class="stat-card highlight">
+          <div class="stat-label">Usable Hosts</div>
+          <div class="stat-value mono" id="stat-hosts">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">First Host</div>
+          <div class="stat-value mono" id="stat-first">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Last Host</div>
+          <div class="stat-value mono" id="stat-last">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Wildcard Mask</div>
+          <div class="stat-value mono" id="stat-wildcard">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">IP Class</div>
+          <div class="stat-value mono" id="stat-class">—</div>
+        </div>
+      </div>
+
+      <!-- Bit Map Section -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Binary Bit Map</h2>
+          <div class="legend">
+            <span class="legend-dot net"></span><span>Network bits</span>
+            <span class="legend-dot host"></span><span>Host bits</span>
+          </div>
+        </div>
+
+        <div class="bit-section">
+          <div class="octet-labels" id="octet-labels"></div>
+          <div class="bit-map" id="bit-map"></div>
+          <div class="bit-caption">
+            <span id="bit-caption-net" class="cap-net">— network bits</span>
+            <span id="bit-caption-host" class="cap-host">— host bits</span>
+          </div>
+        </div>
+
+        <div class="address-rows" id="address-rows"></div>
+      </div>
+
+      <!-- Math Steps -->
+      <div class="card">
+        <h2 class="card-title">How the Math Works</h2>
+        <div class="steps-grid" id="steps-grid"></div>
+      </div>
+
+      <!-- Address Space Bar -->
+      <div class="card">
+        <h2 class="card-title">Address Range Visual</h2>
+        <div class="range-bar">
+          <div class="range-net" id="range-net"></div>
+          <div class="range-host" id="range-host"></div>
+        </div>
+        <div class="range-labels">
+          <span class="range-label-net" id="range-label-net"></span>
+          <span class="range-label-host" id="range-label-host"></span>
+        </div>
+        <div class="range-endpoints">
+          <span class="mono" id="range-start"></span>
+          <span class="mono" id="range-end"></span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="js/subnet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
